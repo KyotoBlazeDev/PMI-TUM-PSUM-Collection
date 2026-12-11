@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSUM Native Edition Help</title>
+<style>
+:root{color-scheme:light dark;font-family:"Segoe UI",sans-serif}body{max-width:920px;margin:auto;padding:24px;line-height:1.55}
+h1{margin-bottom:0}h2{margin-top:1.8rem;border-bottom:1px solid #8886;padding-bottom:.3rem}h3{margin-bottom:.3rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0}nav a,.button{border:1px solid #8888;border-radius:5px;padding:.35rem .65rem;text-decoration:none}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #8887;padding:.45rem;text-align:left;vertical-align:top}th{background:#8882}
+code{font-family:Consolas,monospace}.note,.warning{border-left:4px solid #2878c8;padding:.65rem .8rem;background:#2878c815}
+.warning{border-left-color:#c87818;background:#c8781815}.badge{border-radius:999px;padding:.08rem .45rem;font-size:.82rem;white-space:nowrap}
+.read-only{background:#27834a22;border:1px solid #27834a88}.admin{background:#c8781822;border:1px solid #c8781888}
+.battery-label-example{margin:1rem 0}.battery-label-example img{display:block;max-width:100%;height:auto}.battery-label-example figcaption{font-size:.9rem;color:#666;margin-top:.4rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Power Simple Utility Management</h1>
+<p><strong>PSUM Native Edition</strong> is a local Windows utility for viewing battery information, diagnostics, warranty data, and Fortemedia Guard activity.</p>
+</header>
+<nav aria-label="Help sections">
+<a href="#main-window">Main window</a><a href="#battery">Battery data</a><a href="#settings">Settings</a>
+<a href="#diagnostics">Diagnostics</a><a href="#guard">Fortemedia Guard</a><a href="#privacy">Privacy</a><a href="#repair-yourself">Repair</a><a href="#ai-assistance">AI assistance</a>
+</nav>
+<div class="note"><strong>Default behavior:</strong> PSUM reads system information and does not change Windows power plans, charging thresholds, Energy Saver, or Lenovo Vantage policy.</div>
+
+<h2 id="main-window">Main-window controls</h2>
+<table><thead><tr><th>Control</th><th>Function</th></tr></thead><tbody>
+<tr><td><span class="button">Battery #</span></td><td>Opens detailed information for an individual physical battery pack.</td></tr>
+<tr><td>Show details for each battery</td><td>Shows or hides expanded battery sections.</td></tr>
+<tr><td><span class="button">Warranty</span></td><td>Displays Lenovo warranty records when available through <code>root\Lenovo</code>.</td></tr>
+<tr><td><span class="button">Refresh</span></td><td>Runs a complete battery and system query. Live Windows readings also refresh automatically.</td></tr>
+<tr><td><span class="button">Copy</span></td><td>Copies the displayed report.</td></tr>
+<tr><td><span class="button">Diagnostics</span></td><td>Imports a Lenovo diagnostics HTML result and summarizes supported findings.</td></tr>
+<tr><td><span class="button">Events</span></td><td>Opens Fortemedia Guard events, status, and management controls.</td></tr>
+<tr><td><span class="button">Settings</span></td><td>Opens privacy, Windows power, Lenovo help, and Windows report options.</td></tr>
+<tr><td><span class="button">Close</span></td><td>Closes PSUM Native Edition.</td></tr>
+<tr><td><span class="button">? Help</span> / <span class="button">About</span></td><td>Opens this page or shows version, attribution, and support information.</td></tr>
+</tbody></table>
+
+<h2 id="battery">Battery information</h2>
+<p>PSUM combines Lenovo WMI snapshots with live Windows battery data. It keeps separately identified physical packs separate and leaves ambiguous values unavailable instead of assigning them to the wrong pack.</p>
+<div class="note"><strong>Model support:</strong> <code>Lenovo_Battery</code> availability and fields vary by ThinkPad generation, model, firmware, and installed Commercial Vantage components; support is not limited to newer generations. Check Lenovo's official <a href="https://docs.lenovocdrt.com/guides/lcv/whatsnew/">Commercial Vantage release notes</a> for changes relevant to your device. PSUM uses standard Windows battery telemetry when Lenovo WMI is unavailable.</div>
+<ul>
+<li><strong>Power status:</strong> source, charging state, reported charge, power flow, Energy Saver, and estimated runtime.</li>
+<li><strong>Battery state:</strong> remaining energy, full-charge and design capacity, health, wear, voltage, current, temperature, cycles, chemistry, firmware, FRU, and available identifiers.</li>
+<li><strong>Alerts/policy:</strong> displays PSUM's informational low-charge and capacity-health thresholds without changing Windows policy.</li>
+<li><strong>Lenovo odometer:</strong> displays available uptime, shock, thermal, and related counters.</li>
+<li><strong>System:</strong> displays available manufacturer, model, BIOS, operating-system, and power information.</li>
+<li><strong>History:</strong> stores non-example observations locally for trends, calibration assessment, reliability, and load-resistance estimates.</li>
+</ul>
+<div class="note"><strong>Charging pauses:</strong> The 45 °C temperature advisory is a PSUM display threshold, not a Lenovo firmware cutoff. Temperature alone does not prove that thermal protection stopped charging. Conservation settings or firmware policy can also pause charging; see Lenovo's <a href="https://support.lenovo.com/au/en/solutions/ht103159-battery-charge-stops-at-60-plugged-in-not-charging-windows-ideapad">plugged in, not charging at 60% guidance</a>.</div>
+<p>Windows documents <code>Win32_Battery</code> as representing a connected battery and exposing read-only charge, runtime, and capacity properties. Runtime is an estimate under the present load.</p>
+
+<h2 id="settings">Settings</h2>
+<ul>
+<li><strong>Show serial number and system ID:</strong> reveals protected identifiers for the current session.</li>
+<li><strong>Windows Power &amp; battery:</strong> hands off to the Windows-owned settings page.</li>
+<li><strong>Lenovo battery help:</strong> opens Lenovo support guidance.</li>
+<li><strong>Windows diagnostics:</strong> creates Battery report, Energy report, or Sleep study files.</li>
+</ul>
+
+<h2 id="diagnostics">Diagnostics and reports</h2>
+<table><thead><tr><th>Feature</th><th>Behavior</th><th>Administrator</th></tr></thead><tbody>
+<tr><td>Lenovo diagnostics import</td><td>Reads a selected Lenovo diagnostics HTML file and summarizes supported results.</td><td>No</td></tr>
+<tr><td>Battery report</td><td>Uses <code>powercfg /batteryreport</code> for battery-usage history.</td><td>Normally no</td></tr>
+<tr><td>Energy report</td><td>Uses <code>powercfg /energy</code> to report energy-efficiency issues.</td><td>Yes</td></tr>
+<tr><td>Sleep study</td><td>Uses <code>powercfg /sleepstudy</code> for system power transitions.</td><td>Yes; device support also applies</td></tr>
+</tbody></table>
+
+<h2 id="guard">Fortemedia Guard</h2>
+<p>The Events window reads Application-log source <code>KyotoBlazeDev-FortemediaGuard</code>. Event messages and Guard command results use separate panels so refreshing events cannot erase Status output.</p>
+<table><thead><tr><th>Control</th><th>Behavior</th><th>Access</th></tr></thead><tbody>
+<tr><td>Refresh / Copy</td><td>Reloads or copies matching Application-log events.</td><td><span class="badge read-only">Read-only</span></td></tr>
+<tr><td>Status</td><td>Checks <code>FMAPOService</code>, <code>FMService64.exe</code>, detectable drivers, and both scheduled tasks.</td><td><span class="badge read-only">Read-only</span></td></tr>
+<tr><td>Install</td><td>Copies the canonical script to ProgramData, registers the event source, creates startup and 15-minute SYSTEM tasks, and keeps <code>FMAPOService</code> disabled and stopped.</td><td><span class="badge admin">Confirmation + administrator approval</span></td></tr>
+<tr><td>Uninstall</td><td>Removes both scheduled tasks but retains the service setting, event source, installed script, driver baseline, and audit history.</td><td><span class="badge admin">Confirmation + administrator approval</span></td></tr>
+</tbody></table>
+<p class="note"><strong>Status loading:</strong> Results may take several seconds because Windows checks the service, executable, scheduled tasks, and driver inventory before PSUM updates the panel and button states.</p>
+<div class="warning"><strong>Important:</strong> Uninstall does not re-enable <code>FMAPOService</code> or remove Fortemedia driver packages.</div>
+
+<h3>Event IDs</h3>
+<table><thead><tr><th>ID</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>1000</td><td>Guard installed</td></tr><tr><td>1001</td><td>Scheduled tasks removed</td></tr>
+<tr><td>1100</td><td><code>FMAPOService</code> found re-enabled</td></tr><tr><td>1101</td><td>Running service stopped</td></tr>
+<tr><td>1102</td><td>Service disabled successfully</td></tr><tr><td>1200</td><td>Fortemedia driver-package set changed</td></tr>
+<tr><td>1300</td><td>Enforcement failed</td></tr>
+</tbody></table>
+
+<h2 id="privacy">Privacy and local storage</h2>
+<p>Serial number and odometer system ID are masked by default. Revealing them applies only to the current session. FRU numbers remain visible because they identify a replaceable part. Battery history is stored locally in <code>psum_history.sqlite3</code> and does not store serial numbers.</p>
+
+<h2 id="repair-yourself">Repair yourself</h2>
+<p>PSUM Native supports Right to Repair through battery transparency. Use reported design capacity, full-charge capacity, health, cycle count, and FRU number—when available—to make informed maintenance decisions. Derived warnings may be withheld when live and snapshot readings are inconsistent.</p>
+<figure class="battery-label-example">
+<img src="../Battery_compliance_info_banner.png" alt="Example battery label showing recycling and disposal symbols, regional compliance marks, and a printed battery identifier">
+<figcaption>Example of compliance and recycling information printed on a battery label. Marks, identifiers, and disposal instructions vary by battery and region; consult the label on your own battery.</figcaption>
+</figure>
+<p><strong>Battery Repair QR</strong> in the Tools menu scans a battery-label QR code from an image or the default camera. Scanning is optional. PSUM displays decoded content as data, never executes it, and asks before opening an HTTPS link. A Lenovo-domain result indicates only that the initial hostname is <code>lenovo.com</code> or one of its subdomains; it does not authenticate the battery, label, page, or redirects. Always review the complete destination. A failed scan means no supported QR code was decoded, not that the label contains no other 2D barcode.</p>
+
+<h2>Technical references</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-battery">Microsoft: Win32_Battery class</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options">Microsoft: Powercfg command-line options</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-eventlog?view=powershell-5.1">Microsoft: Get-EventLog</a></li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-eventlog?view=powershell-5.1">Microsoft: New-EventLog</a></li>
+<li><a href="https://docs.lenovocdrt.com/guides/lcvpm/">Lenovo CDRT: Commercial Vantage Policy Manager</a></li>
+<li><a href="https://docs.python.org/3/library/tkinter.html">Python: tkinter documentation</a></li>
+</ul>
+
+<h2 id="ai-assistance">AI-assisted development disclosure</h2>
+<p>Generative AI tools assisted with portions of PSUM Native Edition's development, including code and documentation drafting, review, and problem-solving. Tools used included Grok and OpenAI's GPT-5.6 Terra, GPT-5.6 Sol, and GPT-6 Astra. The human maintainer directed the work, reviewed and edited AI-assisted output, and remains responsible for the released software. Mentioning these tools does not imply their providers' authorship, endorsement, or affiliation with this project.</p>
+
+<h2>Disclaimer</h2>
+<p>PSUM Native Edition is an independent personal utility developed by KyotoBlazeDev. It is not affiliated with, endorsed by, or supported by Lenovo, Microsoft, Fortemedia, or any other company. Information is provided as-is and does not constitute professional advice. Review the source and maintain backups before using administrative functions.</p>
+<p>Lenovo and ThinkPad are trademarks of Lenovo Group Limited. Microsoft and Windows are trademarks of Microsoft group companies. Names, logos, and certification marks shown on the example battery label belong to their respective owners. Their appearance does not imply endorsement of PSUM or certification of other batteries.</p>
+</body>
+</html>

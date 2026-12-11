@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.vs/
+PSUM-PMI/Settings/settings.json
+PSUM-PMI/data/timeline.json
+PSUM-PMI/tests/storage-*/

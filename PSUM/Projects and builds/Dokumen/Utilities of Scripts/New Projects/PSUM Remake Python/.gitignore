@@ -1,0 +1,7 @@
+.venv/
+.deps/
+__pycache__/
+*.py[cod]
+data/*
+!data/.gitkeep
+!data/README.md

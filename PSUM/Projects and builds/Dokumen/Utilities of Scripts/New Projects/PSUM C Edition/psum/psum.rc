@@ -1,0 +1,10 @@
+#include <windows.h>
+#include "resource.h"
+1 RT_MANIFEST "psum.manifest"
+IDI_PSUM_CHARGING ICON "assets\\Battery 2 (Charging).ico"
+IDI_PSUM_FULL     ICON "assets\\Battery 2 (Full).ico"
+IDI_PSUM_HALF     ICON "assets\\Battery 2 (50%).ico"
+IDI_PSUM_LOW      ICON "assets\\Battery 2 (10%).ico"
+IDI_PSUM_ERROR    ICON "assets\\Battery 2 (Battery error).ico"
+IDI_PSUM_NONE     ICON "assets\\Battery 2 (No battery).ico"
+IDI_PSUM_UNKNOWN  ICON "assets\\Battery (Unknown %).ico"

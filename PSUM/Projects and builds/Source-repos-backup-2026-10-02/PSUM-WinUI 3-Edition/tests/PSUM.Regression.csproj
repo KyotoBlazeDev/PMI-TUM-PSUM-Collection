@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\models\BatteryData.cs" Link="BatteryData.cs" />
+    <Compile Include="..\models\BatterySnapshot.cs" Link="BatterySnapshot.cs" />
+    <Compile Include="..\services\BatteryCollector.cs" Link="BatteryCollector.cs" />
+    <Compile Include="..\services\BatteryHistoryStore.cs" Link="BatteryHistoryStore.cs" />
+    <Compile Include="..\services\BatteryAlertMonitor.cs" Link="BatteryAlertMonitor.cs" />
+    <Compile Include="..\services\BatteryHealthAnalyzer.cs" Link="BatteryHealthAnalyzer.cs" />
+    <Compile Include="..\services\BatteryChemistry.cs" Link="BatteryChemistry.cs" />
+    <Compile Include="..\services\WmiRow.cs" Link="WmiRow.cs" />
+    <Compile Include="..\services\SystemPowerReader.cs" Link="SystemPowerReader.cs" />
+    <Compile Include="..\services\WindowsWmiQuery.cs" Link="WindowsWmiQuery.cs" />
+  </ItemGroup>
+</Project>

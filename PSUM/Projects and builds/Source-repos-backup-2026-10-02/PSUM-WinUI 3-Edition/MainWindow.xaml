@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PSUM_WinUI_3_Edition.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="PSUM-WinUI 3-Edition">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root" Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid ColumnSpacing="16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel Spacing="4">
+                <TextBlock Text="PSUM" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="Battery dashboard" Style="{StaticResource SubtitleTextBlockStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Content="Warranty" Click="WarrantyButton_Click" />
+                <Button Content="Battery report" Click="BatteryReportButton_Click" />
+                <Button Content="History" Click="HistoryButton_Click" />
+                <Button Content="Import diagnostics" Click="ImportDiagnosticsButton_Click" />
+                <Button Content="Settings" Click="SettingsButton_Click" />
+                <Button x:Name="RefreshButton" Content="Refresh" Click="RefreshButton_Click" />
+            </StackPanel>
+        </Grid>
+        <InfoBar x:Name="StatusBar" Grid.Row="1" IsOpen="True" Severity="Informational" Title="Loading battery telemetry" />
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16">
+                <StackPanel x:Name="AlertCards" Spacing="8" />
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="System power" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4"><TextBlock Text="Battery charge" Opacity="0.7" /><TextBlock x:Name="SystemChargeText" Text="—" FontSize="28" FontWeight="SemiBold" /></StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="AC power" Opacity="0.7" /><TextBlock x:Name="AcPowerText" Text="—" FontSize="28" FontWeight="SemiBold" /></StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4"><TextBlock Text="Remaining time" Opacity="0.7" /><TextBlock x:Name="RemainingTimeText" Text="—" FontSize="28" FontWeight="SemiBold" /></StackPanel>
+                        </Grid>
+                        <TextBlock Text="System-wide Windows values; not assigned to an individual pack." TextWrapping="Wrap" Opacity="0.65" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="Installed batteries" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <StackPanel x:Name="BatteryCards" Spacing="12" />
+                <TextBlock x:Name="UpdatedText" Opacity="0.7" />
+                <Expander Header="Telemetry diagnostics"><TextBlock x:Name="DiagnosticsText" Text="No diagnostics yet." TextWrapping="Wrap" Padding="8" /></Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

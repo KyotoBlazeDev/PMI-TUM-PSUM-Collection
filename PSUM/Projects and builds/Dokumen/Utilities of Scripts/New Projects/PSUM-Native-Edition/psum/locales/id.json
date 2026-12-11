@@ -1,0 +1,89 @@
+{
+  "_language": "Bahasa Indonesia",
+  "_locale": "id",
+  "_direction": "ltr",
+  "About": "Tentang",
+  "Access": "Akses",
+  "Adapter": "Adaptor",
+  "Available": "Tersedia",
+  "Battery alerts / policy": "Peringatan / kebijakan baterai",
+  "Battery remaining": "Sisa baterai",
+  "Battery saver": "Penghemat baterai",
+  "Battery service recommended": "Servis baterai disarankan",
+  "Battery state": "Status baterai",
+  "Barcode": "Kode batang",
+  "Capacity health": "Kesehatan kapasitas",
+  "Charging": "Mengisi daya",
+  "Chemistry": "Komposisi kimia",
+  "Click an individual battery for more information.": "Klik salah satu baterai untuk informasi lebih lanjut.",
+  "Close": "Tutup",
+  "Copy": "Salin",
+  "Copied report to clipboard": "Laporan disalin ke papan klip",
+  "Critical battery": "Baterai kritis",
+  "Current": "Arus",
+  "Current power source": "Sumber daya saat ini",
+  "Description": "Deskripsi",
+  "Diagnostics": "Diagnostik",
+  "Design": "Desain",
+  "Device warranty status": "Status garansi perangkat",
+  "Diagnostics HTML": "Diagnostik HTML",
+  "Discharging": "Menggunakan baterai",
+  "Element": "Elemen",
+  "End": "Berakhir",
+  "Energy fill": "Tingkat energi",
+  "Events": "Peristiwa",
+  "Estimated time": "Perkiraan waktu",
+  "Expires today ({date})": "Berakhir hari ini ({date})",
+  "Firmware": "Firmware",
+  "Full charge": "Kapasitas penuh",
+  "Guard Events": "Peristiwa Guard",
+  "Health critical": "Kesehatan kritis",
+  "Health warning": "Peringatan kesehatan",
+  "Lenovo health": "Kesehatan Lenovo",
+  "Lenovo status": "Status Lenovo",
+  "Lenovo warranty": "Garansi Lenovo",
+  "Load resistance": "Resistansi beban",
+  "Low battery": "Baterai lemah",
+  "Notify": "Notifikasi",
+  "Odometer": "Odometer",
+  "Packs": "Paket baterai",
+  "Power": "Daya",
+  "Power status": "Status daya",
+  "Provider": "Penyedia",
+  "Reading WMI…": "Membaca WMI…",
+  "Ready": "Siap",
+  "Reference": "Referensi",
+  "Refresh": "Segarkan",
+  "Remaining": "Tersisa",
+  "Reported gauge": "Indikator yang dilaporkan",
+  "Serial": "Nomor seri",
+  "Service level": "Tingkat layanan",
+  "Settings": "Pengaturan",
+  "Show details for each battery": "Tampilkan detail untuk setiap baterai",
+  "Source": "Sumber",
+  "Start": "Mulai",
+  "Status": "Status",
+  "System": "Sistem",
+  "Temperature": "Suhu",
+  "Type": "Jenis",
+  "Warranty": "Garansi",
+  "Warranty remaining": "Sisa masa garansi",
+  "See Personal Computing Device Services Agreement": "Lihat Perjanjian Layanan Perangkat Komputasi Pribadi",
+  "No Lenovo warranty records are currently available.\nSource checked: root\\Lenovo": "Data garansi Lenovo saat ini tidak tersedia.\nSumber yang diperiksa: root\\Lenovo"
+  ,"{days} days remaining (until {date})": "Tersisa {days} hari (hingga {date})"
+  ,"1 day remaining (until {date})": "Tersisa 1 hari (hingga {date})"
+  ,"Expired 1 day ago ({date})": "Berakhir 1 hari lalu ({date})"
+  ,"Expired {days} days ago ({date})": "Berakhir {days} hari lalu ({date})"
+  ,"month.01": "Jan"
+  ,"month.02": "Feb"
+  ,"month.03": "Mar"
+  ,"month.04": "Apr"
+  ,"month.05": "Mei"
+  ,"month.06": "Jun"
+  ,"month.07": "Jul"
+  ,"month.08": "Agu"
+  ,"month.09": "Sep"
+  ,"month.10": "Okt"
+  ,"month.11": "Nov"
+  ,"month.12": "Des"
+}
