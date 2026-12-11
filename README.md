@@ -6,7 +6,11 @@ Back in 2022, a new software called Power Management Info was developed but it u
 
 In 2026, it was re-edited by a developer named KyotoBlazeDev.
 
-Finally, PSUM and TUM source code (in which the street address was removed to keep it secret) was released on December 11, 2026. It's now licensed under the LGPL 2.0 license. 
+Finally, PSUM and TUM source code (in which the street address was removed to keep it secret) was released on December 11, 2026.
 
 ## License
-See [license](LICENSE) for more details
+The root [LICENSE](LICENSE) contains the GNU Lesser General Public License, version 2.1 (LGPL 2.1). Check the license and third-party notices in the edition you want to reuse.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidance on reuse, issues, and pull requests.
